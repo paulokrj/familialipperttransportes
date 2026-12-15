@@ -117,13 +117,13 @@ export function DetalhesNota() {
           )}
 
           <div style={{ marginTop: '30px', display: 'flex', gap: '10px' }}>
-            <Button onClick={() => downloadArquivo('notas-fiscais', nota.pdf_url)}>
+            <Button onClick={() => downloadArquivo('notas-fiscais', nota.pdf_url!)}>
               📥 Baixar PDF
             </Button>
             {nota.xml_url && (
               <Button
                 variant="secondary"
-                onClick={() => downloadArquivo('notas-fiscais', nota.xml_url)}
+                onClick={() => downloadArquivo('notas-fiscais', nota.xml_url!)}
               >
                 📥 Baixar XML
               </Button>

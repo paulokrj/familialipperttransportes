@@ -6,7 +6,6 @@ import { Header } from '../components/layout/Header'
 import { Container } from '../components/layout/Container'
 import { LoadingScreen } from '../components/common/LoadingScreen'
 import { formatMoeda } from '../utils/formatters'
-import type { Usuario } from '../types'
 
 export function AdminDashboard() {
   const [dashboard, setDashboard] = useState<any>(null)

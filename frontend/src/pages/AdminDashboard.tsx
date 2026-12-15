@@ -9,7 +9,6 @@ import { formatMoeda } from '../utils/formatters'
 import type { Usuario } from '../types'
 
 export function AdminDashboard() {
-  const [usuario, setUsuario] = useState<Usuario | null>(null)
   const [dashboard, setDashboard] = useState<any>(null)
   const [lancamentos, setLancamentos] = useState<any>(null)
   const [loading, setLoading] = useState(true)
@@ -20,8 +19,7 @@ export function AdminDashboard() {
 
   async function carregarUsuario() {
     try {
-      const user = await getUsuarioLogado()
-      setUsuario(user)
+      await getUsuarioLogado()
       const dash = await getDashboardAdmin()
       const lanc = await getEstatisticasLancamentos()
       setDashboard(dash)

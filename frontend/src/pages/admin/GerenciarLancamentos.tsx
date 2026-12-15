@@ -414,7 +414,7 @@ export function GerenciarLancamentos() {
                     <div style={{ display: 'flex', gap: '6px', justifyContent: 'center' }}>
                       {lanc.arquivo_detalhes_url && (
                         <button
-                          onClick={() => handleBaixarArquivo(lanc.arquivo_detalhes_url)}
+                          onClick={() => handleBaixarArquivo(lanc.arquivo_detalhes_url!)}
                           title="Baixar recibo/detalhes"
                           style={{
                             padding: '8px 10px',
@@ -442,7 +442,7 @@ export function GerenciarLancamentos() {
                       )}
                       {lanc.nota_pdf_url && (
                         <button
-                          onClick={() => handleBaixarNotaPDF(lanc.nota_pdf_url)}
+                          onClick={() => handleBaixarNotaPDF(lanc.nota_pdf_url!)}
                           title="Baixar Nota Fiscal PDF"
                           style={{
                             padding: '8px 10px',

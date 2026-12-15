@@ -7,7 +7,7 @@ import { Modal } from '../../components/common/Modal'
 import { Button } from '../../components/common/Button'
 import { LoadingScreen } from '../../components/common/LoadingScreen'
 import { listarTodasNotas, aprovarNota, rejeitarNota } from '../../services/notas-fiscais.service'
-import { formatMoeda, formatData } from '../../utils/formatters'
+import { formatMoeda } from '../../utils/formatters'
 
 export function GerenciarNotas() {
   const navigate = useNavigate()

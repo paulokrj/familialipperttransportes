@@ -1,4 +1,8 @@
-export function LoadingScreen() {
+interface LoadingScreenProps {
+  message?: string
+}
+
+export function LoadingScreen({ message = 'Carregando...' }: LoadingScreenProps) {
   return (
     <div style={{
       position: 'fixed',
@@ -30,7 +34,7 @@ export function LoadingScreen() {
         fontWeight: '500',
         letterSpacing: '1px'
       }}>
-        Carregando...
+        {message}
       </p>
 
       <style>{`

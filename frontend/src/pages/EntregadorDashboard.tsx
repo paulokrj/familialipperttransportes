@@ -5,14 +5,12 @@ import { getEstatisticasEntregador } from '../services/notas-fiscais.service'
 import { getLancamentosPendentes, type LancamentoCompleto } from '../services/lancamentos.service'
 import { Header } from '../components/layout/Header'
 import { Container } from '../components/layout/Container'
-import { Button } from '../components/common/Button'
 import { LoadingScreen } from '../components/common/LoadingScreen'
 import { formatMoeda, formatData } from '../utils/formatters'
 import type { Usuario } from '../types'
 
 export function EntregadorDashboard() {
   const navigate = useNavigate()
-  const [usuario, setUsuario] = useState<Usuario | null>(null)
   const [stats, setStats] = useState<any>(null)
   const [lancamentosPendentes, setLancamentosPendentes] = useState<LancamentoCompleto[]>([])
   const [loading, setLoading] = useState(true)
@@ -24,7 +22,6 @@ export function EntregadorDashboard() {
   async function carregarUsuario() {
     try {
       const user = await getUsuarioLogado()
-      setUsuario(user)
       if (user) {
         const estatisticas = await getEstatisticasEntregador(user.id)
         const lancamentos = await getLancamentosPendentes()
@@ -133,7 +130,7 @@ export function EntregadorDashboard() {
                             <button
                               onClick={(e) => {
                                 e.stopPropagation()
-                                window.open(lanc.arquivo_detalhes_url, '_blank')
+                                window.open(lanc.arquivo_detalhes_url!, '_blank')
                               }}
                               title="Baixar recibo/detalhes"
                               style={{

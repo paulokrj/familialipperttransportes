@@ -3,8 +3,6 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { Header } from '../../components/layout/Header'
 import { Container } from '../../components/layout/Container'
 import { Card } from '../../components/common/Card'
-import { Input } from '../../components/common/Input'
-import { InputMoeda } from '../../components/common/InputMoeda'
 import { Button } from '../../components/common/Button'
 import { Loading } from '../../components/common/Loading'
 import { StatusBadge } from '../../components/common/StatusBadge'
@@ -205,7 +203,7 @@ export function DetalhesLancamento() {
                 📎 Arquivo com Detalhes do Lançamento:
               </p>
               <button
-                onClick={() => downloadArquivo('lancamentos-detalhes', lancamento.arquivo_detalhes_url)}
+                onClick={() => downloadArquivo('lancamentos-detalhes', lancamento.arquivo_detalhes_url!)}
                 style={{
                   padding: '10px 20px',
                   backgroundColor: '#1a1a1a',

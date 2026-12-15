@@ -87,7 +87,7 @@ export async function criarEntregador(dados: {
   console.log('🔄 Sessão do admin restaurada')
 
   // 3. Criar registro em usuarios usando função SQL (agora como admin novamente)
-  const { data, error } = await supabase.rpc('criar_entregador', {
+  const { error } = await supabase.rpc('criar_entregador', {
     p_cpf: dados.cpf.replace(/\D/g, ''),
     p_nome: dados.nome,
     p_email: dados.email,

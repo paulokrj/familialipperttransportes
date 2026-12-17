@@ -21,26 +21,16 @@ export async function solicitarResetSenha(cpf: string, email: string): Promise<v
     throw new Error(resultado?.mensagem || 'Erro ao solicitar recuperação de senha')
   }
 
-  const token = resultado.token
+  // Dados já vêm da função SQL (evita query extra bloqueada por RLS)
+  const { token, usuario_nome, usuario_email } = resultado
 
-  // 2. Buscar dados do usuário para enviar email
-  const { data: usuarioData, error: usuarioError } = await supabase
-    .from('usuarios')
-    .select('nome, email')
-    .eq('email', email)
-    .single()
-
-  if (usuarioError || !usuarioData) {
-    throw new Error('Erro ao buscar dados do usuário')
-  }
-
-  // 3. Chamar Edge Function para enviar email via Resend
+  // 2. Chamar Edge Function para enviar email via Resend
   const { data: emailData, error: emailError } = await supabase.functions.invoke(
     'enviar-email-reset-senha',
     {
       body: {
-        email: usuarioData.email,
-        nome: usuarioData.nome,
+        email: usuario_email,
+        nome: usuario_nome,
         token: token
       }
     }

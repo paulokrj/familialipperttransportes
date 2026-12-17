@@ -4,8 +4,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')
-//const FROM_EMAIL = 'noreply@lipperttransportes.com.br' // Configurar domínio verificado no Resend
-const FROM_EMAIL = 'onboarding@resend.dev'
+const FROM_EMAIL = Deno.env.get('FROM_EMAIL')
 interface EmailPayload {
   record: {
     id: string

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { getUsuarioLogado } from '../services/auth.service'
-import { getEstatisticasEntregador } from '../services/notas-fiscais.service'
 import { getLancamentosPendentes, type LancamentoCompleto } from '../services/lancamentos.service'
 import { verificarPodeEnviarNotas } from '../services/contratos.service'
 import { Header } from '../components/layout/Header'
@@ -11,7 +10,6 @@ import { formatMoeda, formatData } from '../utils/formatters'
 
 export function EntregadorDashboard() {
   const navigate = useNavigate()
-  const [stats, setStats] = useState<any>(null)
   const [lancamentosPendentes, setLancamentosPendentes] = useState<LancamentoCompleto[]>([])
   const [loading, setLoading] = useState(true)
   const [contratoStatus, setContratoStatus] = useState<any>(null)
@@ -24,10 +22,8 @@ export function EntregadorDashboard() {
     try {
       const user = await getUsuarioLogado()
       if (user) {
-        const estatisticas = await getEstatisticasEntregador(user.id)
         const lancamentos = await getLancamentosPendentes()
         const statusContrato = await verificarPodeEnviarNotas()
-        setStats(estatisticas)
         setLancamentosPendentes(lancamentos)
         setContratoStatus(statusContrato)
       }

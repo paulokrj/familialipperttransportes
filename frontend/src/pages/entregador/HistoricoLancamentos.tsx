@@ -2,11 +2,11 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Header } from '../../components/layout/Header'
 import { Container } from '../../components/layout/Container'
-import { Card } from '../../components/ui/Card'
-import { Loading } from '../../components/ui/Loading'
+import { Card } from '../../components/common/Card'
+import { LoadingScreen } from '../../components/common/LoadingScreen'
 import { listarLancamentos, type LancamentoCompleto } from '../../services/lancamentos.service'
 import { downloadArquivo } from '../../services/storage.service'
-import { formatCurrency, formatData } from '../../utils/format'
+import { formatMoeda, formatData } from '../../utils/formatters'
 
 export function HistoricoLancamentos() {
   const navigate = useNavigate()
@@ -54,7 +54,7 @@ export function HistoricoLancamentos() {
     return colors[status] || '#6C757D'
   }
 
-  if (loading) return <Loading message="Carregando histórico..." />
+  if (loading) return <LoadingScreen />
 
   return (
     <>
@@ -138,7 +138,7 @@ export function HistoricoLancamentos() {
                       </td>
                       <td style={{ padding: '15px', textAlign: 'center' }}>
                         <strong style={{ color: '#28A745' }}>
-                          {formatCurrency(lanc.valor_receber)}
+                          {formatMoeda(lanc.valor_receber)}
                         </strong>
                       </td>
                       <td style={{ padding: '15px', textAlign: 'center' }}>

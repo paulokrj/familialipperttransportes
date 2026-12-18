@@ -8,6 +8,9 @@ import { Input } from '../../components/common/Input'
 import { LoadingScreen } from '../../components/common/LoadingScreen'
 import { listarUsuarios, criarEntregador, desativarUsuario, reativarUsuario } from '../../services/usuarios.service'
 import { buscarContaPrincipal } from '../../services/contas-bancarias.service'
+import { uploadContratoOriginal } from '../../services/contratos.service'
+import { validarPDF } from '../../services/storage.service'
+import { supabase } from '../../services/supabase'
 import { formatCPFouCNPJ } from '../../utils/formatters'
 import { formatTelefone } from '../../utils/formatters'
 import { useAlert } from '../../hooks/useAlert'
@@ -37,6 +40,7 @@ export function GerenciarUsuarios() {
   const [email, setEmail] = useState('')
   const [telefone, setTelefone] = useState('')
   const [tipoUsuario, setTipoUsuario] = useState<'entregador' | 'gerente'>('entregador')
+  const [contratoFile, setContratoFile] = useState<File | null>(null)
   const senha = '123456' // Senha padrão fixa
 
   useEffect(() => {
@@ -63,6 +67,20 @@ export function GerenciarUsuarios() {
     setCpfCnpj(formatCPFouCNPJ(limitado))
   }
 
+  function handleContratoChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    if (file) {
+      const validacao = validarPDF(file)
+      if (!validacao.valido) {
+        showError(validacao.erro!, 'Arquivo Inválido')
+        setContratoFile(null)
+        e.target.value = '' // Limpar input
+        return
+      }
+      setContratoFile(file)
+    }
+  }
+
   async function handleCriar(e: React.FormEvent) {
     e.preventDefault()
 
@@ -70,6 +88,12 @@ export function GerenciarUsuarios() {
     const limpo = cpfCnpj.replace(/\D/g, '')
     if (limpo.length !== 11 && limpo.length !== 14) {
       showError('Digite um CPF (11 dígitos) ou CNPJ (14 dígitos) válido', 'CPF/CNPJ Inválido')
+      return
+    }
+
+    // Validar contrato obrigatório para entregadores
+    if (tipoUsuario === 'entregador' && !contratoFile) {
+      showError('O contrato PDF é obrigatório para entregadores', 'Contrato Obrigatório')
       return
     }
 
@@ -83,6 +107,22 @@ export function GerenciarUsuarios() {
         senha,
         tipo_usuario: tipoUsuario
       })
+
+      // Se for entregador, fazer upload do contrato
+      if (tipoUsuario === 'entregador' && contratoFile) {
+        try {
+          await uploadContratoOriginal(limpo, contratoFile)
+
+          // Atualizar status do contrato no banco
+          await supabase
+            .from('usuarios')
+            .update({ contrato_status: 'pendente_assinatura' })
+            .eq('cpf', limpo)
+        } catch (error: any) {
+          showError('Usuário criado mas erro ao fazer upload do contrato: ' + error.message)
+        }
+      }
+
       showSuccess(
         `${tipoUsuario === 'gerente' ? 'Gerente' : 'Entregador'} criado com sucesso!\n\nSenha padrão: 123456\nNo primeiro acesso será solicitada a troca de senha.`,
         'Usuário Criado'
@@ -103,6 +143,7 @@ export function GerenciarUsuarios() {
     setEmail('')
     setTelefone('')
     setTipoUsuario('entregador')
+    setContratoFile(null)
   }
 
   async function toggleAtivo(id: string, ativo: boolean) {
@@ -651,6 +692,37 @@ export function GerenciarUsuarios() {
               onChange={(e) => setTelefone(e.target.value)}
               placeholder="(00) 00000-0000"
             />
+
+            {/* Upload de Contrato (apenas para entregadores) */}
+            {tipoUsuario === 'entregador' && (
+              <div style={{ marginBottom: '20px' }}>
+                <label style={{ display: 'block', marginBottom: '8px', fontWeight: 'bold' }}>
+                  Contrato (PDF) *
+                </label>
+                <input
+                  type="file"
+                  accept="application/pdf"
+                  onChange={handleContratoChange}
+                  required
+                  style={{
+                    width: '100%',
+                    padding: '12px',
+                    fontSize: '14px',
+                    border: '1px solid #ddd',
+                    borderRadius: '4px',
+                    boxSizing: 'border-box'
+                  }}
+                />
+                {contratoFile && (
+                  <p style={{ margin: '5px 0 0 0', fontSize: '14px', color: '#4caf50' }}>
+                    ✓ {contratoFile.name}
+                  </p>
+                )}
+                <p style={{ margin: '5px 0 0 0', fontSize: '12px', color: '#666' }}>
+                  Faça upload do contrato que o entregador deverá assinar (máximo 10MB)
+                </p>
+              </div>
+            )}
 
             {/* Senha fixa - somente exibição */}
             <div style={{ marginBottom: '20px' }}>

@@ -40,6 +40,7 @@ export function Header() {
     { label: 'Lançamentos', path: '/admin/lancamentos', icon: '💰' },
     { label: 'Usuários', path: '/admin/usuarios', icon: '👥' },
     { label: 'Competências', path: '/admin/competencias', icon: '📅' },
+    { label: 'Aprovar Contratos', path: '/admin/aprovar-contratos', icon: '📋' },
     { label: 'Meus Dados', path: '/admin/meus-dados', icon: '👤' }
   ] : [
     { label: 'Dashboard', path: '/entregador/dashboard', icon: '📊' },

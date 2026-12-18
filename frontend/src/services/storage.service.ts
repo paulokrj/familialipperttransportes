@@ -5,7 +5,7 @@ import { supabase } from './supabase'
  * Organiza em pastas: cpf-do-usuario/competencia/arquivo
  */
 export async function uploadArquivo(
-  bucket: 'notas-fiscais' | 'lancamentos-detalhes',
+  bucket: 'notas-fiscais' | 'lancamentos-detalhes' | 'contratos',
   file: File,
   path?: string,
   metadata?: { cpf?: string; competencia?: string }
@@ -60,7 +60,7 @@ export async function uploadArquivo(
  * Gera URL assinada para download (válida por 1 hora)
  */
 export async function getURLAssinada(
-  bucket: 'notas-fiscais' | 'lancamentos-detalhes',
+  bucket: 'notas-fiscais' | 'lancamentos-detalhes' | 'contratos',
   path: string
 ): Promise<string> {
   const { data, error } = await supabase.storage
@@ -76,7 +76,7 @@ export async function getURLAssinada(
  * Download direto do arquivo
  */
 export async function downloadArquivo(
-  bucket: 'notas-fiscais' | 'lancamentos-detalhes',
+  bucket: 'notas-fiscais' | 'lancamentos-detalhes' | 'contratos',
   path: string
 ) {
   const url = await getURLAssinada(bucket, path)
@@ -87,7 +87,7 @@ export async function downloadArquivo(
  * Deletar arquivo
  */
 export async function deletarArquivo(
-  bucket: 'notas-fiscais' | 'lancamentos-detalhes',
+  bucket: 'notas-fiscais' | 'lancamentos-detalhes' | 'contratos',
   path: string
 ) {
   const { error } = await supabase.storage

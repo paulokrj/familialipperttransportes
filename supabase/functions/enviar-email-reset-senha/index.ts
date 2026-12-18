@@ -4,9 +4,8 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')
-
 const FROM_EMAIL = Deno.env.get('FROM_EMAIL')
-const FRONTEND_URL = Deno.env.get('FRONTEND_URL') || 'http://localhost:3030'
+const FRONTEND_URL = Deno.env.get('FRONTEND_URL') || 'http://localhost:3000'
 
 interface ResetEmailPayload {
   email: string
@@ -14,7 +13,17 @@ interface ResetEmailPayload {
   token: string
 }
 
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+}
+
 serve(async (req) => {
+  // Handle CORS preflight requests
+  if (req.method === 'OPTIONS') {
+    return new Response('ok', { headers: corsHeaders })
+  }
+
   try {
     const payload: ResetEmailPayload = await req.json()
     const { email, nome, token } = payload
@@ -197,7 +206,7 @@ Este é um email automático, não responda.
         emailId: responseData.id
       }),
       {
-        headers: { 'Content-Type': 'application/json' },
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         status: 200
       }
     )
@@ -212,7 +221,7 @@ Este é um email automático, não responda.
         error: error.message
       }),
       {
-        headers: { 'Content-Type': 'application/json' },
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
         status: 500
       }
     )

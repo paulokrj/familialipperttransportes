@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { getUsuarioLogado } from '../services/auth.service'
 import { getEstatisticasEntregador } from '../services/notas-fiscais.service'
 import { getLancamentosPendentes, type LancamentoCompleto } from '../services/lancamentos.service'
+import { verificarPodeEnviarNotas } from '../services/contratos.service'
 import { Header } from '../components/layout/Header'
 import { Container } from '../components/layout/Container'
 import { LoadingScreen } from '../components/common/LoadingScreen'
@@ -13,6 +14,7 @@ export function EntregadorDashboard() {
   const [stats, setStats] = useState<any>(null)
   const [lancamentosPendentes, setLancamentosPendentes] = useState<LancamentoCompleto[]>([])
   const [loading, setLoading] = useState(true)
+  const [contratoStatus, setContratoStatus] = useState<any>(null)
 
   useEffect(() => {
     carregarUsuario()
@@ -24,8 +26,10 @@ export function EntregadorDashboard() {
       if (user) {
         const estatisticas = await getEstatisticasEntregador(user.id)
         const lancamentos = await getLancamentosPendentes()
+        const statusContrato = await verificarPodeEnviarNotas()
         setStats(estatisticas)
         setLancamentosPendentes(lancamentos)
+        setContratoStatus(statusContrato)
       }
     } catch (error) {
       console.error('Erro ao carregar dados:', error)
@@ -40,6 +44,40 @@ export function EntregadorDashboard() {
     <>
       <Header />
       <Container>
+        {/* Alerta de contrato pendente */}
+        {contratoStatus && !contratoStatus.podeEnviar && (
+          <div style={{
+            backgroundColor: '#fff3cd',
+            border: '2px solid #ffc107',
+            borderRadius: '8px',
+            padding: '20px',
+            marginBottom: '30px',
+            textAlign: 'center'
+          }}>
+            <h3 style={{ margin: '0 0 10px 0', color: '#856404', fontSize: '18px' }}>
+              ⚠️ Envio de Notas Bloqueado
+            </h3>
+            <p style={{ margin: '0 0 15px 0', color: '#856404', fontSize: '15px' }}>
+              {contratoStatus.motivoBloqueio}
+            </p>
+            <button
+              onClick={() => navigate('/enviar-contrato-assinado')}
+              style={{
+                padding: '12px 30px',
+                backgroundColor: '#A71C3A',
+                color: 'white',
+                border: 'none',
+                borderRadius: '6px',
+                cursor: 'pointer',
+                fontSize: '14px',
+                fontWeight: '600'
+              }}
+            >
+              📄 Ir para Contrato
+            </button>
+          </div>
+        )}
+
         {/* Lançamentos Pendentes - Tabela em Destaque */}
         {lancamentosPendentes.length > 0 && (
           <div style={{ marginBottom: '30px' }}>
@@ -99,14 +137,15 @@ export function EntregadorDashboard() {
                         <div style={{ display: 'flex', gap: '8px', justifyContent: 'center', flexWrap: 'wrap' }}>
                           <button
                             onClick={() => navigate(`/entregador/lancamento/${lanc.id}`)}
-                            title="Enviar Nota Fiscal"
+                            disabled={contratoStatus && !contratoStatus.podeEnviar}
+                            title={contratoStatus && !contratoStatus.podeEnviar ? contratoStatus.motivoBloqueio : "Enviar Nota Fiscal"}
                             style={{
                               padding: '10px 12px',
-                              backgroundColor: '#28a745',
+                              backgroundColor: contratoStatus && !contratoStatus.podeEnviar ? '#ccc' : '#28a745',
                               color: 'white',
                               border: 'none',
                               borderRadius: '6px',
-                              cursor: 'pointer',
+                              cursor: contratoStatus && !contratoStatus.podeEnviar ? 'not-allowed' : 'pointer',
                               fontSize: '18px',
                               display: 'flex',
                               alignItems: 'center',
@@ -115,12 +154,16 @@ export function EntregadorDashboard() {
                               minWidth: '44px'
                             }}
                             onMouseEnter={(e) => {
-                              e.currentTarget.style.backgroundColor = '#218838'
-                              e.currentTarget.style.transform = 'scale(1.05)'
+                              if (contratoStatus && contratoStatus.podeEnviar) {
+                                e.currentTarget.style.backgroundColor = '#218838'
+                                e.currentTarget.style.transform = 'scale(1.05)'
+                              }
                             }}
                             onMouseLeave={(e) => {
-                              e.currentTarget.style.backgroundColor = '#28a745'
-                              e.currentTarget.style.transform = 'scale(1)'
+                              if (contratoStatus && contratoStatus.podeEnviar) {
+                                e.currentTarget.style.backgroundColor = '#28a745'
+                                e.currentTarget.style.transform = 'scale(1)'
+                              }
                             }}
                           >
                             📤

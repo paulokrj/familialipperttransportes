@@ -8,6 +8,11 @@ export interface Usuario {
   ativo: boolean
   precisa_trocar_senha: boolean
   termos_aceito_em: string | null
+  contrato_assinado_em: string | null
+  contrato_status: 'pendente_assinatura' | 'aguardando_aprovacao' | 'aprovado' | 'rejeitado'
+  contrato_aprovado_por: string | null
+  contrato_aprovado_em: string | null
+  contrato_justificativa_rejeicao: string | null
   created_at: string
   updated_at: string
 }

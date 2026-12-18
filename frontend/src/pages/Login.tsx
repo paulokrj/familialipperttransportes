@@ -35,6 +35,13 @@ export function Login() {
         return
       }
 
+      // Verificar se entregador precisa enviar/aguardar aprovação de contrato
+      if (usuario.tipo_usuario === 'entregador' && usuario.contrato_status !== 'aprovado') {
+        console.log('⚠️ Entregador precisa enviar/aguardar aprovação de contrato')
+        window.location.href = '/enviar-contrato-assinado'
+        return
+      }
+
       // Redirecionar baseado no tipo
       if (usuario.tipo_usuario === 'admin' || usuario.tipo_usuario === 'gerente') {
         window.location.href = '/admin/dashboard'

@@ -3,6 +3,7 @@ import { AlertProvider } from './hooks/useAlert'
 import { Login } from './pages/Login'
 import { TrocarSenha } from './pages/TrocarSenha'
 import { AceitarTermos } from './pages/AceitarTermos'
+import { EnviarContratoAssinado } from './pages/EnviarContratoAssinado'
 import { EsqueciSenha } from './pages/EsqueciSenha'
 import { RedefinirSenha } from './pages/RedefinirSenha'
 import { AdminDashboard } from './pages/AdminDashboard'
@@ -17,6 +18,7 @@ import { GerenciarNotas } from './pages/admin/GerenciarNotas'
 import { GerenciarCompetencias } from './pages/admin/GerenciarCompetencias'
 import { GerenciarLancamentos } from './pages/admin/GerenciarLancamentos'
 import { EditarDadosEntregador } from './pages/admin/EditarDadosEntregador'
+import { AprovarContratos } from './pages/admin/AprovarContratos'
 import { ProtectedRoute } from './components/ProtectedRoute'
 
 function App() {
@@ -27,6 +29,7 @@ function App() {
         <Route path="/" element={<Login />} />
         <Route path="/trocar-senha" element={<TrocarSenha />} />
         <Route path="/aceitar-termos" element={<AceitarTermos />} />
+        <Route path="/enviar-contrato-assinado" element={<EnviarContratoAssinado />} />
         <Route path="/esqueci-senha" element={<EsqueciSenha />} />
         <Route path="/redefinir-senha" element={<RedefinirSenha />} />
 
@@ -127,6 +130,14 @@ function App() {
           element={
             <ProtectedRoute requiredRole="admin">
               <GerenciarLancamentos />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/aprovar-contratos"
+          element={
+            <ProtectedRoute requiredRole="admin">
+              <AprovarContratos />
             </ProtectedRoute>
           }
         />

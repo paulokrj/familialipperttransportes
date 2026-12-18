@@ -10,7 +10,6 @@ export function VisualizarContrato() {
   const { showSuccess, showError } = useAlert()
   const [loading, setLoading] = useState(true)
   const [contratoUrl, setContratoUrl] = useState<string>('')
-  const [cpf, setCpf] = useState<string>('')
   const [usuarioId, setUsuarioId] = useState<string>('')
   const [baixouContrato, setBaixouContrato] = useState(false)
   const [aceitando, setAceitando] = useState(false)
@@ -45,7 +44,6 @@ export function VisualizarContrato() {
         return
       }
 
-      setCpf(usuario.cpf)
       setUsuarioId(user.id)
 
       const url = await getURLContratoOriginal(usuario.cpf)

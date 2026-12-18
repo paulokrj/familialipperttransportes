@@ -8,13 +8,17 @@ import { Loading } from '../../components/common/Loading'
 import { getUsuarioLogado } from '../../services/auth.service'
 import { buscarEnderecoPrincipal, criarEndereco, atualizarEndereco, buscarCEP } from '../../services/enderecos.service'
 import { buscarContaPrincipal, criarContaBancaria, atualizarContaBancaria, BANCOS_COMUNS } from '../../services/contas-bancarias.service'
+import { getURLContratoAssinado } from '../../services/contratos.service'
 import { formatCPF, formatTelefone } from '../../utils/formatters'
+import { useAlert } from '../../hooks/useAlert'
 import type { Usuario, Endereco, ContaBancaria } from '../../types'
 
 export function MeusDados() {
+  const { showError } = useAlert()
   const [usuario, setUsuario] = useState<Usuario | null>(null)
   const [endereco, setEndereco] = useState<Endereco | null>(null)
   const [contaBancaria, setContaBancaria] = useState<ContaBancaria | null>(null)
+  const [contratoUrl, setContratoUrl] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [salvandoEndereco, setSalvandoEndereco] = useState(false)
   const [salvandoConta, setSalvandoConta] = useState(false)
@@ -69,6 +73,16 @@ export function MeusDados() {
         // Preencher titular com dados do usuário
         setTitularNome(user.nome)
         setTitularCpf(user.cpf)
+      }
+
+      // Carregar URL do contrato assinado se aprovado
+      if (user.tipo_usuario === 'entregador' && user.contrato_status === 'aprovado') {
+        try {
+          const url = await getURLContratoAssinado(user.cpf)
+          setContratoUrl(url)
+        } catch (error) {
+          console.error('Erro ao carregar contrato:', error)
+        }
       }
     } catch (error) {
       console.error('Erro ao carregar dados:', error)
@@ -232,6 +246,56 @@ export function MeusDados() {
             Para alterar seus dados pessoais, entre em contato com o administrador.
           </p>
         </Card>
+
+        {/* Contrato de Trabalho (só para entregadores com contrato aprovado) */}
+        {usuario?.tipo_usuario === 'entregador' && usuario?.contrato_status === 'aprovado' && contratoUrl && (
+          <Card title="📄 Contrato de Trabalho">
+            <div style={{
+              backgroundColor: '#f8f9fa',
+              padding: '20px',
+              borderRadius: '8px',
+              textAlign: 'center'
+            }}>
+              <div style={{ marginBottom: '15px' }}>
+                <span style={{
+                  display: 'inline-block',
+                  padding: '6px 16px',
+                  backgroundColor: '#28a745',
+                  color: 'white',
+                  borderRadius: '20px',
+                  fontSize: '14px',
+                  fontWeight: 'bold'
+                }}>
+                  ✓ Contrato Aprovado
+                </span>
+              </div>
+              <p style={{ margin: '0 0 20px 0', color: '#666', fontSize: '14px' }}>
+                Seu contrato foi aprovado em {usuario.contrato_aprovado_em ? new Date(usuario.contrato_aprovado_em).toLocaleDateString('pt-BR') : '-'}
+              </p>
+              <a
+                href={contratoUrl}
+                download="contrato_trabalho_assinado.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-block',
+                  padding: '12px 30px',
+                  backgroundColor: '#A71C3A',
+                  color: 'white',
+                  textDecoration: 'none',
+                  borderRadius: '6px',
+                  fontWeight: '600',
+                  fontSize: '14px',
+                  transition: 'background-color 0.2s'
+                }}
+                onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#8A1630'}
+                onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#A71C3A'}
+              >
+                📥 Baixar Contrato Assinado
+              </a>
+            </div>
+          </Card>
+        )}
 
         {/* Endereço */}
         <Card title="📍 Endereço">

@@ -35,19 +35,28 @@ export function Header() {
 
   const isAdmin = usuario?.tipo_usuario === 'admin' || usuario?.tipo_usuario === 'gerente'
 
-  const menuItems = isAdmin ? [
+  // Menu para admin/gerente
+  const adminMenuItems = [
     { label: 'Dashboard', path: '/admin/dashboard', icon: '📊' },
     { label: 'Lançamentos', path: '/admin/lancamentos', icon: '💰' },
     { label: 'Usuários', path: '/admin/usuarios', icon: '👥' },
     { label: 'Competências', path: '/admin/competencias', icon: '📅' },
     { label: 'Aprovar Contratos', path: '/admin/aprovar-contratos', icon: '📋' },
     { label: 'Meus Dados', path: '/admin/meus-dados', icon: '👤' }
-  ] : [
+  ]
+
+  // Menu para entregador (dinâmico baseado no status do contrato)
+  const entregadorMenuItems = [
     { label: 'Dashboard', path: '/entregador/dashboard', icon: '📊' },
     { label: 'Histórico', path: '/entregador/historico', icon: '📋' },
-    { label: 'Enviar Contrato', path: '/enviar-contrato-assinado', icon: '📄' },
+    // Só mostra "Enviar Contrato" se não estiver aprovado
+    ...(usuario?.contrato_status !== 'aprovado' ? [
+      { label: 'Enviar Contrato', path: '/enviar-contrato-assinado', icon: '📄' }
+    ] : []),
     { label: 'Meus Dados', path: '/entregador/meus-dados', icon: '👤' }
   ]
+
+  const menuItems = isAdmin ? adminMenuItems : entregadorMenuItems
 
   return (
     <header style={{

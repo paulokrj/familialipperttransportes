@@ -92,8 +92,14 @@ export function AprovarContratos() {
     }
   }
 
-  function formatData(data: string): string {
-    return new Date(data + 'T00:00:00').toLocaleDateString('pt-BR')
+  function formatDataHora(data: string): string {
+    return new Date(data).toLocaleString('pt-BR', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    })
   }
 
   if (loading) return <LoadingScreen />
@@ -140,7 +146,7 @@ export function AprovarContratos() {
                     <td style={{ padding: '15px' }}>{contrato.nome}</td>
                     <td style={{ padding: '15px' }}>{formatCPFouCNPJ(contrato.cpf)}</td>
                     <td style={{ padding: '15px' }}>{contrato.email}</td>
-                    <td style={{ padding: '15px' }}>{formatData(contrato.contrato_assinado_em)}</td>
+                    <td style={{ padding: '15px' }}>{formatDataHora(contrato.contrato_assinado_em)}</td>
                     <td style={{ padding: '15px', textAlign: 'center' }}>
                       <button
                         onClick={() => visualizarContrato(contrato)}

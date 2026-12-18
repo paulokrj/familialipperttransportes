@@ -207,7 +207,7 @@ export function AprovarContratos() {
                 <div>
                   <h3 style={{ margin: '0 0 5px 0' }}>Contrato de {visualizando.nome}</h3>
                   <p style={{ margin: 0, fontSize: '14px', color: '#666' }}>
-                    CPF: {formatCPFouCNPJ(visualizando.cpf)} | Enviado em: {formatData(visualizando.contrato_assinado_em)}
+                    CPF: {formatCPFouCNPJ(visualizando.cpf)} | Enviado em: {formatDataHora(visualizando.contrato_assinado_em)}
                   </p>
                 </div>
                 <button

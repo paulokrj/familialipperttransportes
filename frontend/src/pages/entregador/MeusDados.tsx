@@ -10,11 +10,9 @@ import { buscarEnderecoPrincipal, criarEndereco, atualizarEndereco, buscarCEP } 
 import { buscarContaPrincipal, criarContaBancaria, atualizarContaBancaria, BANCOS_COMUNS } from '../../services/contas-bancarias.service'
 import { getURLContratoAssinado } from '../../services/contratos.service'
 import { formatCPF, formatTelefone } from '../../utils/formatters'
-import { useAlert } from '../../hooks/useAlert'
 import type { Usuario, Endereco, ContaBancaria } from '../../types'
 
 export function MeusDados() {
-  const { showError } = useAlert()
   const [usuario, setUsuario] = useState<Usuario | null>(null)
   const [endereco, setEndereco] = useState<Endereco | null>(null)
   const [contaBancaria, setContaBancaria] = useState<ContaBancaria | null>(null)

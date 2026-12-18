@@ -45,6 +45,7 @@ export function Header() {
   ] : [
     { label: 'Dashboard', path: '/entregador/dashboard', icon: '📊' },
     { label: 'Histórico', path: '/entregador/historico', icon: '📋' },
+    { label: 'Enviar Contrato', path: '/enviar-contrato-assinado', icon: '📄' },
     { label: 'Meus Dados', path: '/entregador/meus-dados', icon: '👤' }
   ]
 

@@ -44,36 +44,48 @@ export function EntregadorDashboard() {
     <>
       <Header />
       <Container>
-        {/* Alerta de contrato pendente */}
+        {/* ALERTA GRANDE: Contrato pendente */}
         {contratoStatus && !contratoStatus.podeEnviar && (
           <div style={{
             backgroundColor: '#fff3cd',
-            border: '2px solid #ffc107',
-            borderRadius: '8px',
-            padding: '20px',
-            marginBottom: '30px',
-            textAlign: 'center'
+            border: '4px solid #ffc107',
+            borderRadius: '12px',
+            padding: '40px 30px',
+            marginBottom: '40px',
+            textAlign: 'center',
+            boxShadow: '0 4px 12px rgba(255, 193, 7, 0.3)'
           }}>
-            <h3 style={{ margin: '0 0 10px 0', color: '#856404', fontSize: '18px' }}>
-              ⚠️ Envio de Notas Bloqueado
-            </h3>
-            <p style={{ margin: '0 0 15px 0', color: '#856404', fontSize: '15px' }}>
+            <div style={{ fontSize: '64px', marginBottom: '15px' }}>⚠️</div>
+            <h2 style={{ margin: '0 0 15px 0', color: '#856404', fontSize: '28px', fontWeight: '700' }}>
+              Envio de Notas Bloqueado
+            </h2>
+            <p style={{ margin: '0 0 25px 0', color: '#856404', fontSize: '18px', lineHeight: '1.6' }}>
               {contratoStatus.motivoBloqueio}
             </p>
             <button
               onClick={() => navigate('/enviar-contrato-assinado')}
               style={{
-                padding: '12px 30px',
+                padding: '18px 50px',
                 backgroundColor: '#A71C3A',
                 color: 'white',
                 border: 'none',
-                borderRadius: '6px',
+                borderRadius: '8px',
                 cursor: 'pointer',
-                fontSize: '14px',
-                fontWeight: '600'
+                fontSize: '18px',
+                fontWeight: '700',
+                boxShadow: '0 4px 8px rgba(167, 28, 58, 0.3)',
+                transition: 'transform 0.2s, box-shadow 0.2s'
+              }}
+              onMouseOver={(e) => {
+                e.currentTarget.style.transform = 'scale(1.05)'
+                e.currentTarget.style.boxShadow = '0 6px 12px rgba(167, 28, 58, 0.4)'
+              }}
+              onMouseOut={(e) => {
+                e.currentTarget.style.transform = 'scale(1)'
+                e.currentTarget.style.boxShadow = '0 4px 8px rgba(167, 28, 58, 0.3)'
               }}
             >
-              📄 Ir para Contrato
+              📄 Enviar Contrato Assinado Agora
             </button>
           </div>
         )}

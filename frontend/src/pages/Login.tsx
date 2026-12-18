@@ -28,17 +28,10 @@ export function Login() {
         return
       }
 
-      // Verificar se entregador precisa aceitar termos
+      // Verificar se entregador precisa visualizar e aceitar contrato
       if (usuario.tipo_usuario === 'entregador' && !usuario.termos_aceito_em) {
-        console.log('⚠️ Entregador precisa aceitar termos')
-        window.location.href = '/aceitar-termos'
-        return
-      }
-
-      // Verificar se entregador precisa enviar/aguardar aprovação de contrato
-      if (usuario.tipo_usuario === 'entregador' && usuario.contrato_status !== 'aprovado') {
-        console.log('⚠️ Entregador precisa enviar/aguardar aprovação de contrato')
-        window.location.href = '/enviar-contrato-assinado'
+        console.log('⚠️ Entregador precisa visualizar e aceitar contrato')
+        window.location.href = '/visualizar-contrato'
         return
       }
 

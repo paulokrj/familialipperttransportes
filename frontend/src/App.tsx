@@ -3,6 +3,7 @@ import { AlertProvider } from './hooks/useAlert'
 import { Login } from './pages/Login'
 import { TrocarSenha } from './pages/TrocarSenha'
 import { AceitarTermos } from './pages/AceitarTermos'
+import { VisualizarContrato } from './pages/VisualizarContrato'
 import { EnviarContratoAssinado } from './pages/EnviarContratoAssinado'
 import { EsqueciSenha } from './pages/EsqueciSenha'
 import { RedefinirSenha } from './pages/RedefinirSenha'
@@ -29,11 +30,19 @@ function App() {
         <Route path="/" element={<Login />} />
         <Route path="/trocar-senha" element={<TrocarSenha />} />
         <Route path="/aceitar-termos" element={<AceitarTermos />} />
-        <Route path="/enviar-contrato-assinado" element={<EnviarContratoAssinado />} />
+        <Route path="/visualizar-contrato" element={<VisualizarContrato />} />
         <Route path="/esqueci-senha" element={<EsqueciSenha />} />
         <Route path="/redefinir-senha" element={<RedefinirSenha />} />
 
         {/* Rotas Entregador */}
+        <Route
+          path="/enviar-contrato-assinado"
+          element={
+            <ProtectedRoute requiredRole="entregador">
+              <EnviarContratoAssinado />
+            </ProtectedRoute>
+          }
+        />
         <Route
           path="/entregador/dashboard"
           element={

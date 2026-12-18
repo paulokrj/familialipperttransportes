@@ -14,7 +14,6 @@ export function EnviarContratoAssinado() {
   const [contratoInfo, setContratoInfo] = useState<any>(null)
   const [contratoUrl, setContratoUrl] = useState<string>('')
   const [arquivoAssinado, setArquivoAssinado] = useState<File | null>(null)
-  const [cpf, setCpf] = useState<string>('')
 
   useEffect(() => {
     carregarContrato()
@@ -40,8 +39,6 @@ export function EnviarContratoAssinado() {
         showError('Usuário não encontrado')
         return
       }
-
-      setCpf(usuario.cpf)
 
       const info = await getContratoUsuarioLogado()
 

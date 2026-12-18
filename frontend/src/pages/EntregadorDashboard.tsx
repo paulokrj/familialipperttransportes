@@ -251,48 +251,6 @@ export function EntregadorDashboard() {
               </p>
             )}
           </div>
-
-          <div style={{
-            backgroundColor: 'white',
-            padding: '30px',
-            borderRadius: '8px',
-            boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
-          }}>
-            <h3 style={{ margin: '0 0 10px 0', color: '#666', fontSize: '14px' }}>
-              Notas Enviadas
-            </h3>
-            <p style={{ margin: 0, fontSize: '32px', fontWeight: 'bold', color: '#333' }}>
-              {stats?.total_notas || 0}
-            </p>
-          </div>
-
-          <div style={{
-            backgroundColor: 'white',
-            padding: '30px',
-            borderRadius: '8px',
-            boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
-          }}>
-            <h3 style={{ margin: '0 0 10px 0', color: '#666', fontSize: '14px' }}>
-              Notas Aprovadas
-            </h3>
-            <p style={{ margin: 0, fontSize: '32px', fontWeight: 'bold', color: '#4caf50' }}>
-              {stats?.notas_aprovadas || 0}
-            </p>
-          </div>
-
-          <div style={{
-            backgroundColor: 'white',
-            padding: '30px',
-            borderRadius: '8px',
-            boxShadow: '0 2px 4px rgba(0,0,0,0.1)'
-          }}>
-            <h3 style={{ margin: '0 0 10px 0', color: '#666', fontSize: '14px' }}>
-              Total Recebido
-            </h3>
-            <p style={{ margin: 0, fontSize: '32px', fontWeight: 'bold', color: '#1a1a1a' }}>
-              {formatMoeda(stats?.valor_total || 0)}
-            </p>
-          </div>
         </div>
 
       </Container>

@@ -1,6 +1,24 @@
 import { supabase } from './supabase'
 
 /**
+ * Sanitiza nome do arquivo removendo caracteres especiais
+ */
+function sanitizarNomeArquivo(nome: string): string {
+  // Remove acentos
+  const semAcentos = nome.normalize('NFD').replace(/[̀-ͯ]/g, '')
+
+  // Separa nome e extensão
+  const ultimoPonto = semAcentos.lastIndexOf('.')
+  const nomeBase = ultimoPonto > 0 ? semAcentos.substring(0, ultimoPonto) : semAcentos
+  const extensao = ultimoPonto > 0 ? semAcentos.substring(ultimoPonto) : ''
+
+  // Remove tudo que não for letra, número, underscore ou hífen
+  const nomeLimpo = nomeBase.replace(/[^a-zA-Z0-9_-]/g, '_').replace(/_+/g, '_')
+
+  return nomeLimpo + extensao
+}
+
+/**
  * Faz upload de arquivo para o Supabase Storage
  * Organiza em pastas: cpf-do-usuario/competencia/arquivo
  */
@@ -42,7 +60,8 @@ export async function uploadArquivo(
   // Estrutura: cpf/competencia/timestamp_arquivo
   const timestamp = Date.now()
   const competencia = metadata?.competencia || 'sem-competencia'
-  const fileName = `${cpfLimpo}/${competencia}/${timestamp}_${file.name}`
+  const nomeArquivoLimpo = sanitizarNomeArquivo(file.name)
+  const fileName = `${cpfLimpo}/${competencia}/${timestamp}_${nomeArquivoLimpo}`
 
   const { data, error } = await supabase.storage
     .from(bucket)

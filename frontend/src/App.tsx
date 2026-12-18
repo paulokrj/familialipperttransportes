@@ -8,13 +8,10 @@ import { EsqueciSenha } from './pages/EsqueciSenha'
 import { RedefinirSenha } from './pages/RedefinirSenha'
 import { AdminDashboard } from './pages/AdminDashboard'
 import { EntregadorDashboard } from './pages/EntregadorDashboard'
-import { EnviarNota } from './pages/entregador/EnviarNota'
-import { HistoricoNotas } from './pages/entregador/HistoricoNotas'
-import { DetalhesNota } from './pages/entregador/DetalhesNota'
+import { HistoricoLancamentos } from './pages/entregador/HistoricoLancamentos'
 import { DetalhesLancamento } from './pages/entregador/DetalhesLancamento'
 import { MeusDados } from './pages/entregador/MeusDados'
 import { GerenciarUsuarios } from './pages/admin/GerenciarUsuarios'
-import { GerenciarNotas } from './pages/admin/GerenciarNotas'
 import { GerenciarCompetencias } from './pages/admin/GerenciarCompetencias'
 import { GerenciarLancamentos } from './pages/admin/GerenciarLancamentos'
 import { EditarDadosEntregador } from './pages/admin/EditarDadosEntregador'
@@ -50,26 +47,10 @@ function App() {
           }
         />
         <Route
-          path="/entregador/enviar-nota"
-          element={
-            <ProtectedRoute requiredRole="entregador">
-              <EnviarNota />
-            </ProtectedRoute>
-          }
-        />
-        <Route
           path="/entregador/historico"
           element={
             <ProtectedRoute requiredRole="entregador">
-              <HistoricoNotas />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/entregador/nota/:id"
-          element={
-            <ProtectedRoute requiredRole="entregador">
-              <DetalhesNota />
+              <HistoricoLancamentos />
             </ProtectedRoute>
           }
         />
@@ -113,14 +94,6 @@ function App() {
           element={
             <ProtectedRoute requiredRole="admin">
               <GerenciarUsuarios />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/admin/notas"
-          element={
-            <ProtectedRoute requiredRole="admin">
-              <GerenciarNotas />
             </ProtectedRoute>
           }
         />

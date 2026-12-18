@@ -29,30 +29,6 @@ export interface Competencia {
   updated_at: string
 }
 
-export interface NotaFiscal {
-  id: string
-  entregador_id: string
-  competencia_id: string
-  numero_nota: string
-  valor: number
-  data_emissao: string
-  pdf_url: string
-  pdf_nome: string
-  xml_url: string | null
-  xml_nome: string | null
-  protocolo: string
-  status: 'aguardando_conferencia' | 'aprovada' | 'rejeitada' | 'paga'
-  justificativa_rejeicao: string | null
-  data_aprovacao: string | null
-  data_pagamento: string | null
-  valor_pago: number | null
-  aprovado_por: string | null
-  pago_por: string | null
-  observacoes: string | null
-  created_at: string
-  updated_at: string
-}
-
 export interface Endereco {
   id: string
   usuario_id: string
@@ -101,6 +77,10 @@ export interface Lancamento {
   data_vencimento: string | null
   arquivo_detalhes_url: string | null
   arquivo_detalhes_nome: string | null
+  // Dados da nota fiscal (integrados no lançamento)
+  nota_pdf_url: string | null
+  nota_pdf_nome: string | null
+  nota_enviada_em: string | null
   created_at: string
   updated_at: string
   created_by: string | null

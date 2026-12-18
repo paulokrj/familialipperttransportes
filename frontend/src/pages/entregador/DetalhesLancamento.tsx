@@ -84,18 +84,10 @@ export function DetalhesLancamento() {
         }
       )
 
-      // Gerar número da nota automaticamente (timestamp + ID curto)
-      const numeroNota = `NF-${Date.now()}-${lancamento.id.substring(0, 8).toUpperCase()}`
-
-      // Data de emissão = hoje
-      const dataEmissao = new Date().toISOString().split('T')[0]
-
-      // Enviar nota vinculada ao lançamento
+      // Enviar nota vinculada ao lançamento (simplificado: só arquivo)
       await enviarNotaParaLancamento(lancamento.id, {
-        numero_nota: numeroNota,
-        valor: lancamento.valor_receber, // Usa o valor do lançamento
-        data_emissao: dataEmissao,
-        pdf_url: pdfPath
+        pdf_url: pdfPath,
+        pdf_nome: pdfFile.name
       })
 
       alert('Nota enviada com sucesso!')

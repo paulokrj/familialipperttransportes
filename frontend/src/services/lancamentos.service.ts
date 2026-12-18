@@ -6,17 +6,14 @@ export interface LancamentoCompleto extends Lancamento {
   competencia_nome: string
   competencia_inicio: string
   competencia_fim: string
+  competencia_status: string
   entregador_nome: string
   entregador_cpf: string
-  // Dados da nota fiscal (quando enviada)
-  numero_nota: string | null
-  nota_valor: number | null
-  nota_data_emissao: string | null
+  entregador_email: string
+  // Dados da nota fiscal (integrada no lançamento)
   nota_pdf_url: string | null
-  nota_xml_url: string | null
-  nota_status: string | null
-  nota_valor_pago: number | null
-  nota_data_pagamento: string | null
+  nota_pdf_nome: string | null
+  nota_enviada_em: string | null
 }
 
 /**
@@ -151,24 +148,19 @@ export async function deletarLancamento(id: string) {
 
 /**
  * Enviar nota fiscal para um lançamento (entregador)
+ * Simplificado: só upload de PDF
  */
 export async function enviarNotaParaLancamento(
   lancamentoId: string,
   dados: {
-    numero_nota: string
-    data_emissao: string
-    valor: number
     pdf_url: string
-    xml_url?: string
+    pdf_nome: string
   }
 ) {
   const { data, error } = await supabase.rpc('enviar_nota_para_lancamento', {
     p_lancamento_id: lancamentoId,
-    p_numero_nota: dados.numero_nota,
-    p_data_emissao: dados.data_emissao,
-    p_valor: dados.valor,
     p_pdf_url: dados.pdf_url,
-    p_xml_url: dados.xml_url || null
+    p_pdf_nome: dados.pdf_nome
   })
 
   if (error) throw error

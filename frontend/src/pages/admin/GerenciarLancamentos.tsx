@@ -472,10 +472,24 @@ export function GerenciarLancamentos() {
                   </td>
                   <td style={{ padding: '15px', textAlign: 'center' }}>
                     <StatusBadge status={lanc.status} />
-                    {lanc.numero_nota && (
-                      <p style={{ margin: '5px 0 0 0', fontSize: '11px', color: '#666' }}>
-                        NF: {lanc.numero_nota}
-                      </p>
+                    {lanc.nota_pdf_url && (
+                      <button
+                        onClick={() => downloadArquivo('notas-fiscais', lanc.nota_pdf_url!)}
+                        style={{
+                          display: 'block',
+                          margin: '5px auto 0',
+                          padding: '4px 8px',
+                          fontSize: '11px',
+                          color: '#A71C3A',
+                          backgroundColor: 'transparent',
+                          border: '1px solid #A71C3A',
+                          borderRadius: '3px',
+                          cursor: 'pointer',
+                          textDecoration: 'none'
+                        }}
+                      >
+                        📄 Ver Nota
+                      </button>
                     )}
                   </td>
                   <td style={{ padding: '15px', textAlign: 'center' }}>

@@ -121,6 +121,7 @@ export async function listarContratos(statusFiltro?: string): Promise<Entregador
     .select('id, nome, cpf, email, contrato_assinado_em, contrato_status, contrato_aprovado_em, contrato_justificativa_rejeicao')
     .eq('tipo_usuario', 'entregador')
     .not('contrato_status', 'is', null) // Só entregadores que tem contrato
+    .neq('contrato_status', 'pendente_assinatura') // Exclui pendentes (ainda não enviaram)
 
   if (statusFiltro) {
     query = query.eq('contrato_status', statusFiltro)

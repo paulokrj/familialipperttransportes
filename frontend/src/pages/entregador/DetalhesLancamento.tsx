@@ -9,10 +9,12 @@ import { StatusBadge } from '../../components/common/StatusBadge'
 import { listarLancamentos, enviarNotaParaLancamento, type LancamentoCompleto } from '../../services/lancamentos.service'
 import { uploadArquivo, validarPDF, downloadArquivo } from '../../services/storage.service'
 import { formatMoeda, formatData } from '../../utils/formatters'
+import { useAlert } from '../../hooks/useAlert'
 
 export function DetalhesLancamento() {
   const navigate = useNavigate()
   const { id } = useParams<{ id: string }>()
+  const { showSuccess, showError } = useAlert()
   const [lancamento, setLancamento] = useState<LancamentoCompleto | null>(null)
   const [loading, setLoading] = useState(true)
   const [enviando, setEnviando] = useState(false)
@@ -35,14 +37,14 @@ export function DetalhesLancamento() {
       const lanc = lancamentos.find(l => l.id === id)
 
       if (!lanc) {
-        alert('Lançamento não encontrado')
+        showError('Lançamento não encontrado')
         navigate('/entregador/dashboard')
         return
       }
 
       setLancamento(lanc)
     } catch (error: any) {
-      setErro('Erro ao carregar lançamento: ' + error.message)
+      showError('Erro ao carregar lançamento: ' + error.message)
     } finally {
       setLoading(false)
     }
@@ -90,10 +92,10 @@ export function DetalhesLancamento() {
         pdf_nome: pdfFile.name
       })
 
-      alert('Nota enviada com sucesso!')
+      showSuccess('Nota fiscal enviada com sucesso!', 'Envio Concluído')
       navigate('/entregador/dashboard')
     } catch (error: any) {
-      setErro(error.message || 'Erro ao enviar nota')
+      showError(error.message || 'Erro ao enviar nota')
     } finally {
       setEnviando(false)
     }

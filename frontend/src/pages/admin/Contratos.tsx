@@ -250,10 +250,11 @@ export function Contratos() {
               borderRadius: '8px',
               width: '100%',
               maxWidth: '1400px',
-              maxHeight: '95vh',
+              height: '90vh',
               display: 'flex',
               flexDirection: 'column',
-              boxShadow: '0 8px 32px rgba(0,0,0,0.3)'
+              boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
+              overflow: 'hidden'
             }}>
               {/* Header */}
               <div style={{
@@ -261,7 +262,8 @@ export function Contratos() {
                 borderBottom: '2px solid #e0e0e0',
                 display: 'flex',
                 justifyContent: 'space-between',
-                alignItems: 'center'
+                alignItems: 'center',
+                flexShrink: 0
               }}>
                 <div>
                   <h3 style={{ margin: '0 0 5px 0' }}>Contrato de {visualizando.nome}</h3>
@@ -284,10 +286,22 @@ export function Contratos() {
               </div>
 
               {/* Visualizador de PDF */}
-              <div style={{ flex: 1, overflow: 'hidden', minHeight: '600px' }}>
+              <div style={{
+                flex: 1,
+                overflow: 'auto',
+                backgroundColor: '#525659',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center'
+              }}>
                 <iframe
                   src={contratoUrl}
-                  style={{ width: '100%', height: '100%', border: 'none' }}
+                  style={{
+                    width: '100%',
+                    height: '100%',
+                    border: 'none',
+                    backgroundColor: 'white'
+                  }}
                   title="Contrato Assinado"
                 />
               </div>
@@ -296,7 +310,8 @@ export function Contratos() {
               <div style={{
                 padding: '20px',
                 borderTop: '2px solid #e0e0e0',
-                backgroundColor: '#f8f9fa'
+                backgroundColor: '#f8f9fa',
+                flexShrink: 0
               }}>
                 {/* Status e informações adicionais */}
                 {visualizando.contrato_status === 'aprovado' && (

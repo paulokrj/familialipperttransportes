@@ -16,6 +16,8 @@ export interface EntregadorComContrato {
   email: string
   contrato_assinado_em: string
   contrato_status: string
+  contrato_aprovado_em: string | null
+  contrato_justificativa_rejeicao: string | null
 }
 
 /**
@@ -110,18 +112,34 @@ export async function getURLContratoAssinado(cpf: string): Promise<string> {
 }
 
 /**
- * Listar contratos aguardando aprovação (gerente)
+ * Listar todos os contratos (gerente)
+ * @param statusFiltro - Filtrar por status específico (opcional)
  */
-export async function listarContratosAguardandoAprovacao(): Promise<EntregadorComContrato[]> {
-  const { data, error } = await supabase
+export async function listarContratos(statusFiltro?: string): Promise<EntregadorComContrato[]> {
+  let query = supabase
     .from('usuarios')
-    .select('id, nome, cpf, email, contrato_assinado_em, contrato_status')
+    .select('id, nome, cpf, email, contrato_assinado_em, contrato_status, contrato_aprovado_em, contrato_justificativa_rejeicao')
     .eq('tipo_usuario', 'entregador')
-    .eq('contrato_status', 'aguardando_aprovacao')
-    .order('contrato_assinado_em', { ascending: true })
+    .not('contrato_status', 'is', null) // Só entregadores que tem contrato
+
+  if (statusFiltro) {
+    query = query.eq('contrato_status', statusFiltro)
+  }
+
+  query = query.order('contrato_assinado_em', { ascending: false })
+
+  const { data, error } = await query
 
   if (error) throw error
   return data as EntregadorComContrato[]
+}
+
+/**
+ * Listar contratos aguardando aprovação (gerente)
+ * @deprecated Use listarContratos('aguardando_aprovacao') ao invés
+ */
+export async function listarContratosAguardandoAprovacao(): Promise<EntregadorComContrato[]> {
+  return listarContratos('aguardando_aprovacao')
 }
 
 /**

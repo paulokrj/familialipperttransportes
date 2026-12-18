@@ -47,9 +47,9 @@ export function TrocarSenha() {
         if (resultado.tipo_usuario === 'admin' || resultado.tipo_usuario === 'gerente') {
           navigate('/admin/dashboard')
         } else {
-          // Entregador: verificar se precisa aceitar termos
+          // Entregador: verificar se precisa visualizar e aceitar contrato
           if (!resultado.termos_aceito_em) {
-            navigate('/aceitar-termos')
+            navigate('/visualizar-contrato')
           } else {
             navigate('/entregador/dashboard')
           }

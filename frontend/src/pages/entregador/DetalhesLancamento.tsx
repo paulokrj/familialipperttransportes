@@ -73,14 +73,14 @@ export function DetalhesLancamento() {
         throw new Error('PDF é obrigatório')
       }
 
-      // Upload PDF com organização por CPF/competência
+      // Upload PDF com organização por CPF/competência (usando ID da competência)
       const pdfPath = await uploadArquivo(
         'notas-fiscais',
         pdfFile,
         undefined,
         {
           cpf: lancamento.entregador_cpf,
-          competencia: lancamento.competencia_nome?.toLowerCase().replace(/\s+/g, '-')
+          competencia: lancamento.competencia_id
         }
       )
 

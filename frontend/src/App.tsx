@@ -2,7 +2,6 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import { AlertProvider } from './hooks/useAlert'
 import { Login } from './pages/Login'
 import { TrocarSenha } from './pages/TrocarSenha'
-import { AceitarTermos } from './pages/AceitarTermos'
 import { VisualizarContrato } from './pages/VisualizarContrato'
 import { EnviarContratoAssinado } from './pages/EnviarContratoAssinado'
 import { EsqueciSenha } from './pages/EsqueciSenha'
@@ -19,7 +18,7 @@ import { GerenciarNotas } from './pages/admin/GerenciarNotas'
 import { GerenciarCompetencias } from './pages/admin/GerenciarCompetencias'
 import { GerenciarLancamentos } from './pages/admin/GerenciarLancamentos'
 import { EditarDadosEntregador } from './pages/admin/EditarDadosEntregador'
-import { AprovarContratos } from './pages/admin/AprovarContratos'
+import { Contratos } from './pages/admin/Contratos'
 import { ProtectedRoute } from './components/ProtectedRoute'
 
 function App() {
@@ -29,7 +28,6 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/trocar-senha" element={<TrocarSenha />} />
-        <Route path="/aceitar-termos" element={<AceitarTermos />} />
         <Route path="/visualizar-contrato" element={<VisualizarContrato />} />
         <Route path="/esqueci-senha" element={<EsqueciSenha />} />
         <Route path="/redefinir-senha" element={<RedefinirSenha />} />
@@ -143,10 +141,10 @@ function App() {
           }
         />
         <Route
-          path="/admin/aprovar-contratos"
+          path="/admin/contratos"
           element={
             <ProtectedRoute requiredRole="admin">
-              <AprovarContratos />
+              <Contratos />
             </ProtectedRoute>
           }
         />

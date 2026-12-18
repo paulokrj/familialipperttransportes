@@ -82,19 +82,20 @@ export async function criarLancamento(dados: {
   let arquivo_detalhes_url: string | undefined
   let arquivo_detalhes_nome: string | undefined
   if (dados.arquivo_detalhes) {
-    // Buscar CPF do entregador e nome da competência para organizar pastas
-    const [entregadorData, competenciaData] = await Promise.all([
-      supabase.from('usuarios').select('cpf').eq('id', dados.entregador_id).single(),
-      supabase.from('competencias').select('nome').eq('id', dados.competencia_id).single()
-    ])
+    // Buscar CPF do entregador para organizar pastas (usa ID da competência)
+    const { data: entregadorData } = await supabase
+      .from('usuarios')
+      .select('cpf')
+      .eq('id', dados.entregador_id)
+      .single()
 
     arquivo_detalhes_url = await uploadArquivo(
       'lancamentos-detalhes',
       dados.arquivo_detalhes,
       undefined,
       {
-        cpf: entregadorData.data?.cpf,
-        competencia: competenciaData.data?.nome?.toLowerCase().replace(/\s+/g, '-')
+        cpf: entregadorData?.cpf,
+        competencia: dados.competencia_id
       }
     )
     arquivo_detalhes_nome = dados.arquivo_detalhes.name
